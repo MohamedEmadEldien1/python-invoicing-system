@@ -10,6 +10,8 @@ A small Python script that reads items from a CSV file and writes an invoice, wi
 
 Each run creates a new invoice file for the current date. Running it again on the same day overwrites that day's file.
 
+new line 
+
 ## Requirements
 
 - Python 3 (any recent 3.x version)
