@@ -1,6 +1,4 @@
-# نظام الفواتير بالبايثون
-
-سكربت بسيط بالبايثون يقرأ الأصناف من ملف CSV ويطلع فاتورة بالضريبة في ملف نصي.
+# Python Invoicing System
 
 A small Python script that reads items from a CSV file and writes an invoice, with 14% tax, to a text file.
 
@@ -39,9 +37,9 @@ On Windows, `python invoice.py` works the same way.
 The script prints the totals, then the full path of the invoice file it wrote, then the file name:
 
 ```
-الإجمالي: 571.00  الضريبة: 79.94  الكلي: 650.94
+Subtotal: 571.00  Tax: 79.94  Total: 650.94
 /home/user/python-invoicing-system/invoice_2026-12-20.txt
-اتكتبت: invoice_2026-12-20.txt
+Wrote: invoice_2026-12-20.txt
 ```
 
 ## What items.csv must contain
@@ -50,11 +48,11 @@ A header row with exactly these three column names, then one row per item:
 
 ```csv
 name,quantity,price
-قلم جاف,10,12.50
-كشكول 60 ورقة,5,30.00
-ممحاة,20,4.00
-مسطرة 30 سم,3,15.00
-علبة ألوان,2,85.50
+Ballpoint pen,10,12.50
+60-sheet notebook,5,30.00
+Eraser,20,4.00
+30 cm ruler,3,15.00
+Box of colors,2,85.50
 ```
 
 - `name` — the item name, as text (Arabic works; the file is read as UTF-8).
@@ -68,17 +66,17 @@ The file must be saved as UTF-8 so Arabic names come out correctly. Rows with a 
 Running the script on the `items.csv` in this repo produces `example_invoice.txt`, and it looks like this:
 
 ```
-فاتورة 2026-12-20
+Invoice 2026-12-20
 
-قلم جاف × 10 = 125.00
-كشكول 60 ورقة × 5 = 150.00
-ممحاة × 20 = 80.00
-مسطرة 30 سم × 3 = 45.00
-علبة ألوان × 2 = 171.00
+Ballpoint pen × 10 = 125.00
+60-sheet notebook × 5 = 150.00
+Eraser × 20 = 80.00
+30 cm ruler × 3 = 45.00
+Box of colors × 2 = 171.00
 
-الإجمالي: 571.00
-الضريبة: 79.94
-الإجمالي الكلي: 650.94
+Subtotal: 571.00
+Tax: 79.94
+Total: 650.94
 ```
 
 The first line is the date the invoice was created, followed by one line per item (`name × quantity = line total`), then the subtotal, the tax, and the grand total.
